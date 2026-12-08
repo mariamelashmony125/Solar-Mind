@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Solar Mind AI.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

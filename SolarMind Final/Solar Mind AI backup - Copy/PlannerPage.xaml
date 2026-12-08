@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Solar_Mind_AI.PlannerPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundImageSource="dashboard.jpeg">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ========================================================= -->
+        <!-- FIXED HEADER -->
+        <!-- ========================================================= -->
+        <VerticalStackLayout Grid.Row="0"
+                     Spacing="2"
+                     Padding="16,0,16,0">
+
+            <!-- Top Header -->
+            <Grid HeightRequest="75"
+          Margin="0,5,0,0"
+          ColumnDefinitions="Auto,*,Auto">
+
+                <!-- Menu -->
+                <ImageButton Grid.Column="0"
+                     Source="menue_icon.png"
+                     WidthRequest="30"
+                     HeightRequest="30"
+                     BackgroundColor="Transparent"
+                     VerticalOptions="Center"
+                     HorizontalOptions="Start"/>
+
+                <!-- Logo -->
+                <Image Grid.Column="1"
+               Source="logo.png"
+               WidthRequest="240"
+               HeightRequest="100"
+               HorizontalOptions="Start"
+               VerticalOptions="Center"
+               Margin="-65,14,0,4"
+               Aspect="AspectFit"/>
+
+                <!-- Notification -->
+                <Grid Grid.Column="2"
+              WidthRequest="40"
+              HeightRequest="40"
+              VerticalOptions="Center"
+              HorizontalOptions="End">
+
+                    <Image Source="notification_icon.png"
+                   WidthRequest="38"
+                   HeightRequest="38"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+
+                    
+                </Grid>
+            </Grid>
+
+
+            <!-- Planner Title -->
+            <VerticalStackLayout Spacing="2"
+                         Padding="5,0,5,5">
+
+                <HorizontalStackLayout Spacing="6"
+                               VerticalOptions="Center">
+
+                    <Label Text="Planner"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#111827"
+                   VerticalOptions="Center"/>
+
+                    <Image Source="planner.png"
+                   WidthRequest="22"
+                   HeightRequest="22"
+                   VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Label Text="Plan your solar system &amp; save more"
+               FontSize="13"
+               TextColor="#4B5563"/>
+            </VerticalStackLayout>
+
+
+            <!-- ========================================================= -->
+            <!-- LOCATION + WEATHER + UV - FIXED HEADER -->
+            <!-- ========================================================= -->
+            <Frame BackgroundColor="White"
+           CornerRadius="16"
+           HasShadow="True"
+           Padding="12,10"
+           Margin="0,3,0,5">
+
+                <Grid ColumnDefinitions="Auto,1.3*"
+              VerticalOptions="Center">
+
+                    <!-- Location -->
+                    <Grid Grid.Column="0"
+                  ColumnDefinitions="Auto,Auto,Auto"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Start">
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                        Tapped="OnLocationLayoutTapped"/>
+                        </Grid.GestureRecognizers>
+
+                        <Image Grid.Column="0"
+                       Source="location_icon.png"
+                       WidthRequest="45"
+                       HeightRequest="45"
+                       VerticalOptions="Center"
+                       Margin="0,0,6,0"/>
+
+                        <Label x:Name="CityDisplayLabel"
+                       Grid.Column="1"
+                       Text="Cairo"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#111827"
+                       VerticalOptions="Center"
+                       LineBreakMode="NoWrap"/>
+
+                        <Image Grid.Column="2"
+                       Source="dropdown_icon.png"
+                       WidthRequest="15"
+                       HeightRequest="15"
+                       VerticalOptions="Center"
+                       Margin="6,0,12,0"/>
+                    </Grid>
+
+
+                    <!-- Weather -->
+                    <Grid Grid.Column="1"
+                  ColumnDefinitions="Auto,Auto,Auto"
+                  VerticalOptions="Center"
+                  HorizontalOptions="End"
+                  ColumnSpacing="8">
+
+                        <HorizontalStackLayout Grid.Column="0"
+                                       Spacing="4"
+                                       VerticalOptions="Center">
+
+                            <Image Source="sun_icon.png"
+                           WidthRequest="30"
+                           HeightRequest="30"
+                           VerticalOptions="Center"/>
+
+                            <Label x:Name="TempLabel"
+                           Text="--°C"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#111827"
+                           VerticalOptions="Center"/>
+
+                            <Label x:Name="ConditionLabel"
+                           Text="Clear"
+                           FontSize="11"
+                           TextColor="#4B5563"
+                           VerticalOptions="Center"
+                           LineBreakMode="NoWrap"/>
+                        </HorizontalStackLayout>
+
+
+                        <BoxView Grid.Column="1"
+                         WidthRequest="1"
+                         BackgroundColor="#E5E7EB"
+                         VerticalOptions="Fill"
+                         Margin="2,2"/>
+
+
+                        <HorizontalStackLayout Grid.Column="2"
+                                       Spacing="3"
+                                       VerticalOptions="Center">
+
+                            <Label x:Name="UvLabel"
+                           Text="UV --"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#EA580C"
+                           VerticalOptions="Center"/>
+
+                            <Label x:Name="UvStatusLabel"
+                           Text="Moderate"
+                           FontSize="11"
+                           TextColor="#4B5563"
+                           VerticalOptions="Center"
+                           LineBreakMode="NoWrap"/>
+                        </HorizontalStackLayout>
+
+                    </Grid>
+
+                </Grid>
+            </Frame>
+
+        </VerticalStackLayout>
+
+
+        <!-- ========================================================= -->
+        <!-- SCROLLABLE PLANNER CONTENT -->
+        <!-- ========================================================= -->
+        <ScrollView Grid.Row="1"
+                    Margin="0,0,0,5">
+
+            <VerticalStackLayout Spacing="16"
+                                 Padding="16,5,16,90">
+
+
+
+
+
+                <!-- ================================================= -->
+                <!-- YOUR INPUTS -->
+                <!-- ================================================= -->
+                <VerticalStackLayout Spacing="10"
+                                     Margin="0,10,0,15">
+
+                    <Label Text="Your Inputs"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#111827"/>
+
+                    <Label Text="Tell us about your needs and space"
+                           FontSize="12"
+                           TextColor="#6B7280"
+                           Margin="0,0,0,5"/>
+
+
+                    <!-- Three Inputs -->
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="6">
+
+                        <!-- Monthly Usage -->
+                        <Frame Grid.Column="0"
+                               BackgroundColor="White"
+                               CornerRadius="12"
+                               HasShadow="True"
+                               Padding="7">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <HorizontalStackLayout Spacing="4"
+                                                       VerticalOptions="Center">
+
+                                    <Image Source="greenpower_icon.png"
+                                           WidthRequest="24"
+                                           HeightRequest="24"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Monthly Usage"
+                                           FontSize="10"
+                                          TranslationX="-8"
+                                           FontAttributes="Bold"
+                                           TextColor="#374151"
+                                           VerticalOptions="Center"
+                                           LineBreakMode="WordWrap"/>
+                                </HorizontalStackLayout>
+
+                                <Frame BackgroundColor="#F9FAFB"
+                                       CornerRadius="6"
+                                       Padding="4"
+                                       HasShadow="False"
+                                       BorderColor="#E5E7EB">
+
+                                    <HorizontalStackLayout Spacing="2"
+                                                           HorizontalOptions="Center">
+
+                                        <Entry x:Name="UsageEntry"
+                                               Text="450"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"
+                                               Keyboard="Numeric"
+                                               WidthRequest="45"
+                                               HorizontalTextAlignment="Center"/>
+
+                                        <Label Text="kWh"
+                                               FontSize="10"
+                                               TextColor="#4B5563"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Frame>
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Roof Area -->
+                        <Frame Grid.Column="1"
+                               BackgroundColor="White"
+                               CornerRadius="12"
+                               HasShadow="True"
+                               Padding="8">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <HorizontalStackLayout Spacing="4"
+                                                       VerticalOptions="Center">
+
+                                    <Image Source="area_icon.png"
+                                           WidthRequest="24"
+                                           HeightRequest="24"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Roof Area"
+                                           FontSize="10"
+                                           FontAttributes="Bold"
+                                           TextColor="#374151"
+                                           VerticalOptions="Center"
+                                           LineBreakMode="WordWrap"/>
+                                </HorizontalStackLayout>
+
+                                <Frame BackgroundColor="#F9FAFB"
+                                       CornerRadius="6"
+                                       Padding="4"
+                                       HasShadow="False"
+                                       BorderColor="#E5E7EB">
+
+                                    <HorizontalStackLayout Spacing="2"
+                                                           HorizontalOptions="Center">
+
+                                        <Entry x:Name="AreaEntry"
+                                               Text="50"
+                                               FontSize="12"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"
+                                               Keyboard="Numeric"
+                                               WidthRequest="45"
+                                               HorizontalTextAlignment="Center"/>
+
+                                        <Label Text="m²"
+                                               FontSize="10"
+                                               TextColor="#4B5563"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Frame>
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Budget -->
+                        <Frame Grid.Column="2"
+                               BackgroundColor="White"
+                               CornerRadius="12"
+                               HasShadow="True"
+                               Padding="8">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <HorizontalStackLayout Spacing="3"
+                                                       VerticalOptions="Center">
+
+                                    <Image Source="badgate_icon.png"
+                                           WidthRequest="24"
+                                           HeightRequest="24"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Your Budget"
+                                           FontSize="10"
+                                           FontAttributes="Bold"
+                                           TextColor="#374151"
+                                           VerticalOptions="Center"
+                                           LineBreakMode="WordWrap"/>
+                                </HorizontalStackLayout>
+
+                                <Frame BackgroundColor="#F9FAFB"
+                                       CornerRadius="6"
+                                       Padding="4"
+                                       HasShadow="False"
+                                       BorderColor="#E5E7EB">
+
+                                    <HorizontalStackLayout Spacing="2"
+                                                           HorizontalOptions="Center">
+
+                                        <Entry x:Name="BudgetEntry"
+                                               Text="100000"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#111827"
+                                               Keyboard="Numeric"
+                                               WidthRequest="55"
+                                               HorizontalTextAlignment="Center"/>
+
+                                        <Label Text="EGP"
+                                               FontSize="10"
+                                               TextColor="#4B5563"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Frame>
+
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </Grid>
+
+
+                    <!-- Calculate -->
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="8"
+                          Margin="0,5,0,0">
+
+                        <Frame Grid.Column="0"
+                               BackgroundColor="#ECFDF5"
+                               CornerRadius="12"
+                               HasShadow="False"
+                               Padding="10"
+                               VerticalOptions="Center">
+
+                            <HorizontalStackLayout Spacing="6"
+                                                   VerticalOptions="Center">
+
+                                <Image Source="caluclate_icon.png"
+                                       WidthRequest="20"
+                                       HeightRequest="20"
+                                       VerticalOptions="Center"/>
+
+                                <Label Text="We will calculate the best solution for you."
+                                       FontSize="10"
+                                       FontAttributes="Bold"
+                                       TextColor="#065F46"
+                                       VerticalOptions="Center"
+                                       LineBreakMode="WordWrap"/>
+                            </HorizontalStackLayout>
+                        </Frame>
+
+                        <Button Grid.Column="1"
+                                Text="Calculate"
+                                TextColor="White"
+                                BackgroundColor="#059669"
+                                CornerRadius="12"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                Padding="12,0"
+                                VerticalOptions="Fill"
+                                Clicked="OnCalculatePlanClicked"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+
+
+                <!-- ================================================= -->
+                <!-- YOUR SOLAR PLAN -->
+                <!-- ================================================= -->
+                <VerticalStackLayout Spacing="10"
+                                     Margin="0,10,0,30">
+
+                    <Label Text="Your Solar Plan"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#111827"/>
+
+                    <Label Text="Based on your inputs and current conditions"
+                           FontSize="12"
+                           TextColor="#6B7280"
+                           Margin="0,0,0,5"/>
+
+
+                    <!-- Results Grid -->
+                    <Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,*,*"
+                          ColumnSpacing="8"
+                          RowSpacing="8">
+
+                        <!-- Panels -->
+                        <Frame Grid.Row="0"
+                               Grid.Column="0"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="panel_icon.png"
+                                           TranslationX="-3"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Recommend"
+                                           TranslationX="-7"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Panels"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <Label x:Name="PanelsResultLabel"
+                                       Text="12"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="#059669"
+                                       Margin="0,2"/>
+
+                                <Label Text="550W Each"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- System Size -->
+                        <Frame Grid.Row="0"
+                               Grid.Column="1"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="greenpower_icon.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="System Size"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Capacity"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <HorizontalStackLayout Spacing="2"
+                                                       Margin="0,2">
+
+                                    <Label x:Name="SizeResultLabel"
+                                           Text="6.6"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#059669"/>
+
+                                    <Label Text="kW"
+                                           FontSize="12"
+                                           TextColor="#059669"
+                                           VerticalOptions="End"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Total Capacity"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Cost -->
+                        <Frame Grid.Row="0"
+                               Grid.Column="2"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="cost_icon.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Estimated"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Cost"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <HorizontalStackLayout Spacing="2"
+                                                       Margin="0,2">
+
+                                    <Label x:Name="CostResultLabel"
+                                           Text="98,500"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#059669"/>
+
+                                    <Label Text="EGP"
+                                           FontSize="10"
+                                           TextColor="#059669"
+                                           VerticalOptions="End"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="With Installation"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Production -->
+                        <Frame Grid.Row="1"
+                               Grid.Column="0"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="sun_icon.png"
+                                           WidthRequest="31"
+                                           HeightRequest="31"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Daily"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Production"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <HorizontalStackLayout Spacing="2"
+                                                       Margin="0,2">
+
+                                    <Label x:Name="ProductionResultLabel"
+                                           Text="28.5"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#059669"/>
+
+                                    <Label Text="kWh"
+                                           FontSize="10"
+                                           TextColor="#059669"
+                                           VerticalOptions="End"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Avg. Season"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Savings -->
+                        <Frame Grid.Row="1"
+                               Grid.Column="1"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="monthly_icon.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Monthly"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Savings"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <HorizontalStackLayout Spacing="2"
+                                                       Margin="0,2">
+
+                                    <Label x:Name="SavingsResultLabel"
+                                           Text="1,280"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#059669"/>
+
+                                    <Label Text="EGP"
+                                           FontSize="10"
+                                           TextColor="#059669"
+                                           VerticalOptions="End"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Estimated"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+
+                        <!-- Payback -->
+                        <Frame Grid.Row="1"
+                               Grid.Column="2"
+                               BackgroundColor="White"
+                               CornerRadius="14"
+                               HasShadow="True"
+                               Padding="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <HorizontalStackLayout Spacing="4">
+
+                                    <Image Source="priod_icon.png"
+                                           WidthRequest="25"
+                                           HeightRequest="25"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="Payback"
+                                           FontSize="10"
+                                           TextColor="#6B7280"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Period"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"/>
+
+                                <HorizontalStackLayout Spacing="2"
+                                                       Margin="0,2">
+
+                                    <Label x:Name="PaybackResultLabel"
+                                           Text="6.4"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#059669"/>
+
+                                    <Label Text="Years"
+                                           FontSize="10"
+                                           TextColor="#059669"
+                                           VerticalOptions="End"/>
+                                </HorizontalStackLayout>
+
+                                <Label Text="Estimated"
+                                       FontSize="10"
+                                       TextColor="#9CA3AF"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </Grid>
+
+
+                    <!-- Yearly Savings -->
+                    <Frame BackgroundColor="#F0FDF4"
+                           BorderColor="#DCFCE7"
+                           CornerRadius="16"
+                           HasShadow="False"
+                           Padding="14"
+                           Margin="0,6,0,0">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="12"
+                              VerticalOptions="Center">
+
+                            <Image Grid.Column="0"
+                                   Source="loof_icon.png"
+                                   WidthRequest="35"
+                                   HeightRequest="35"
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="1"
+                                   VerticalOptions="Center"
+                                   FontSize="14"
+                                   LineBreakMode="WordWrap">
+
+                                <Label.FormattedText>
+
+                                    <FormattedString>
+
+                                        <Span Text="You will save approximately "
+                                              TextColor="#166534"/>
+
+                                        <Span x:Name="YearlySavingsSpan"
+                                              Text="13,200 EGP"
+                                              FontAttributes="Bold"
+                                              TextColor="#166534"/>
+
+                                        <Span Text=" every year while helping the environment."
+                                              TextColor="#166534"/>
+
+                                    </FormattedString>
+
+                                </Label.FormattedText>
+
+                            </Label>
+
+                        </Grid>
+                    </Frame>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+
+        <!-- ===================================================== -->
+        <!-- BOTTOM NAVIGATION BAR -->
+        <!-- ===================================================== -->
+
+        <Border Grid.Row="2"
+        VerticalOptions="End"
+        BackgroundColor="White"
+        HeightRequest="72"
+        Padding="8,5"
+        StrokeThickness="0"
+        ZIndex="5">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,-2"
+                Radius="8"
+                Opacity="0.10"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+          ColumnSpacing="2">
+
+                <!-- DASHBOARD -->
+                <VerticalStackLayout Grid.Column="0"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Padding="-9,-2"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDashboardClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="home_icon.png"
+       WidthRequest="45"
+       HeightRequest="45"
+       HorizontalOptions="Center"/>
+
+                    <Label Text="Dashboard"
+       FontSize="10"
+       FontAttributes="Bold"
+       TextColor="#6B7280"
+       HorizontalOptions="Center"
+       Margin="0,-7,0,15"/>
+
+                </VerticalStackLayout>
+
+
+                <!-- MONITOR -->
+                <VerticalStackLayout Grid.Column="1"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMonitorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="momotoring_iconpng.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Monitor"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-7,0,9"/>
+
+                </VerticalStackLayout>
+
+
+                <!-- PLANNER -->
+                <VerticalStackLayout Grid.Column="2"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPlannerClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="planner.png"
+       WidthRequest="24"
+       HeightRequest="24"
+       HorizontalOptions="Center"/>
+
+                    <Label Text="Planner"
+       FontSize="10"
+       FontAttributes="Bold"
+       TextColor="#059669"
+       HorizontalOptions="Center"
+       Margin="0,-1,0,0"/>
+                </VerticalStackLayout>
+
+
+                <!-- ADVISOR -->
+                <VerticalStackLayout Grid.Column="3"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAdvisorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="advisor_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Advisor"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-1,0,0"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ===================================================== -->
+        <!-- FLOATING SOLAR COPILOT -->
+        <!-- ===================================================== -->
+
+        <Border Grid.RowSpan="3"
+        WidthRequest="64"
+        HeightRequest="64"
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Margin="0,0,18,82"
+        BackgroundColor="White"
+        Stroke="#E5E7EB"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 32"
+        ZIndex="20">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,3"
+                Radius="8"
+                Opacity="0.18"/>
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCopilotClicked"/>
+            </Border.GestureRecognizers>
+
+            <Image Source="logo_notification.png"
+           WidthRequest="70"
+           HeightRequest="70"
+           TranslationY="-3"
+           TranslationX="-1"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"/>
+
+        </Border>
+    </Grid>
+
+</ContentPage>

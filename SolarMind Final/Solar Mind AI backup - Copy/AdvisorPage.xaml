@@ -1,0 +1,1938 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Solar_Mind_AI.AdvisorPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ================= FIXED HEADER ================= -->
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Spacing="15"
+            Padding="20,1,20,0">
+
+            <!-- HEADER -->
+
+            <Grid
+                ColumnDefinitions="50,180,*,50"
+                HeightRequest="75"
+                Margin="0,5,0,0">
+
+                <!-- MENU -->
+
+                <Image
+                    Source="menu.png"
+                    WidthRequest="35"
+                    HeightRequest="100"
+                    Aspect="AspectFit"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    TranslationY="3"/>
+
+                <!-- LOGO -->
+
+                <Image
+                    Grid.Column="1"
+                    Source="logo_monitor_transparent.png"
+                    HeightRequest="110"
+                    WidthRequest="300"
+                    Aspect="AspectFit"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"
+                    Margin="10,0,0,0"
+                    TranslationX="-120"
+                    TranslationY="25"/>
+
+                <!-- NOTIFICATION -->
+
+                <Grid
+    x:Name="NotificationButton"
+    Grid.Column="3"
+    WidthRequest="42"
+    HeightRequest="42"
+    HorizontalOptions="End"
+    VerticalOptions="Center">
+
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer
+            Tapped="NotificationButton_Tapped"/>
+                    </Grid.GestureRecognizers>
+
+                    <Image
+        Source="notification.png"
+        WidthRequest="28"
+        HeightRequest="28"
+        Aspect="AspectFit"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+
+                    <Border
+        BackgroundColor="#4CAF50"
+        StrokeThickness="0"
+        WidthRequest="18"
+        HeightRequest="18"
+        StrokeShape="RoundRectangle 9"
+        HorizontalOptions="End"
+        VerticalOptions="Start">
+
+                        <Label
+            x:Name="NotificationCountLabel"
+            Text="0"
+            FontSize="10"
+            FontAttributes="Bold"
+            TextColor="White"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"/>
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!-- ================= GREETING + LOCATION ================= -->
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                Margin="0,5,0,0">
+
+                <!-- GREETING -->
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="5"
+                    VerticalOptions="Center">
+
+                    <Label
+                        x:Name="GreetingLabel"
+                        Text="Good Morning,"
+                        FontSize="16"
+                        TranslationY="12"
+                        FontFamily="OpenSansRegular"
+                        TextColor="#26354A"/>
+
+                    <HorizontalStackLayout
+                        Spacing="7">
+
+                        <Label
+                            x:Name="UserNameLabel"
+                            Text="User"
+                            FontSize="17"
+                            TranslationY="3"
+                            FontAttributes="Bold"
+                            TextColor="#102A54"
+                            VerticalOptions="Center"/>
+
+                        <Image
+                            x:Name="GreetingWeatherIcon"
+                            Source="weather_sunny_01.png"
+                            WidthRequest="23"
+                            HeightRequest="31"
+                            Aspect="AspectFit"
+                            TranslationY="6"
+                            TranslationX="50"
+                            VerticalOptions="Center"/>
+
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+                <!-- LOCATION + DATE -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    HorizontalOptions="End"
+                    VerticalOptions="End"
+                    Spacing="3">
+
+                    <HorizontalStackLayout
+                        Spacing="5"
+                        HorizontalOptions="End">
+
+                        <Image
+                            Source="location.png"
+                            TranslationX="7"
+                            WidthRequest="18"
+                            HeightRequest="18"
+                            Aspect="AspectFit"
+                            VerticalOptions="Center"/>
+
+                        <Grid
+    Grid.Column="1"
+    WidthRequest="145"
+    HeightRequest="40">
+
+                            <!-- LOCATION PICKER -->
+                            <Picker
+        x:Name="LocationPicker"
+        Title="Select Location"
+        FontSize="14"
+        FontAttributes="Bold"
+        TextColor="#26354A"
+        WidthRequest="145"
+        HeightRequest="40"
+        HorizontalOptions="Fill"
+        VerticalOptions="Center"
+        SelectedIndexChanged="LocationPicker_SelectedIndexChanged"
+        BackgroundColor="Transparent">
+
+                                <Picker.Items>
+                                    <x:String>Cairo, Egypt</x:String>
+                                    <x:String>Giza, Egypt</x:String>
+                                    <x:String>Alexandria, Egypt</x:String>
+                                    <x:String>Port Said, Egypt</x:String>
+                                    <x:String>Suez, Egypt</x:String>
+                                    <x:String>Luxor, Egypt</x:String>
+                                    <x:String>Aswan, Egypt</x:String>
+                                </Picker.Items>
+
+                            </Picker>
+
+                            <!-- YOUR ARROW IMAGE -->
+                            <Image
+        Source="chevron_down.png"
+        WidthRequest="14"
+        HeightRequest="14"
+        Aspect="AspectFit"
+        HorizontalOptions="End"
+        VerticalOptions="Center"
+        Margin="0,0,5,0"
+        InputTransparent="True"/>
+
+                        </Grid>
+                    </HorizontalStackLayout>
+
+                    <Label
+                        x:Name="DateTimeLabel"
+                        Text="--"
+                       TranslationX="-5" 
+                        FontSize="12"
+                        TranslationY="-5"
+                        TextColor="#64748B"
+                        HorizontalTextAlignment="End"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- ================= SCROLLABLE CONTENT ================= -->
+
+        <ScrollView
+    x:Name="MainScrollView"
+    Grid.Row="1"
+    VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+                Padding="20,0,20,100"
+                Spacing="15">
+
+                <!-- ================= WEATHER SUMMARY ================= -->
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeThickness="1"
+                    Padding="10,8"
+                    Margin="0,5,0,0">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+
+                    <Grid
+                        ColumnDefinitions="*,1,*,1,*,1,*"
+                        ColumnSpacing="8">
+
+                        <!-- TEMPERATURE -->
+
+                        <VerticalStackLayout
+                            Grid.Column="0"
+                            Spacing="2"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Image
+                                x:Name="CurrentWeatherIcon"
+                                Source="weather_sunny_01.png"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                TranslationY="-2"
+                                Aspect="AspectFit"/>
+
+                            <Label
+                                x:Name="CurrentTemperatureLabel"
+                                Text="--°C"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="#102A54"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="CurrentWeatherConditionLabel"
+                                Text="Sunny"
+                                FontSize="11"
+                                TextColor="#26354A"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <BoxView
+                            Grid.Column="1"
+                            WidthRequest="1"
+                            HeightRequest="55"
+                            BackgroundColor="#E5E7EB"
+                            VerticalOptions="Center"/>
+
+                        <!-- HUMIDITY -->
+
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Spacing="3"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Image
+                                Source="water_drop.png"
+                                WidthRequest="28"
+                                HeightRequest="28"
+                                Aspect="AspectFit"/>
+
+                            <Label
+                                x:Name="HumidityLabel"
+                                Text="--%"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#102A54"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="Humidity"
+                                FontSize="10"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <BoxView
+                            Grid.Column="3"
+                            WidthRequest="1"
+                            HeightRequest="55"
+                            BackgroundColor="#E5E7EB"
+                            VerticalOptions="Center"/>
+
+                        <!-- WIND -->
+
+                        <VerticalStackLayout
+                            Grid.Column="4"
+                            Spacing="3"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Image
+                                Source="weather_wind_02.png"
+                                WidthRequest="28"
+                                HeightRequest="28"
+                                Aspect="AspectFit"/>
+
+                            <Label
+                                x:Name="WindLabel"
+                                Text="-- km/h"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#102A54"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="Wind"
+                                FontSize="10"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                        <BoxView
+                            Grid.Column="5"
+                            WidthRequest="1"
+                            HeightRequest="55"
+                            BackgroundColor="#E5E7EB"
+                            VerticalOptions="Center"/>
+
+                        <!-- UV -->
+
+                        <VerticalStackLayout
+                            Grid.Column="6"
+                            Spacing="3"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Image
+                                Source="uv_index.png"
+                                WidthRequest="50"
+                                HeightRequest="35"
+                                Aspect="AspectFit"/>
+
+                            <Label
+                                x:Name="UVIndexLabel"
+                                Text="--"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#102A54"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="UV Index"
+                                FontSize="10"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- ================= TODAY'S ADVICE ================= -->
+
+                <Border
+    BackgroundColor="#F3FBF7"
+    Stroke="#E1F1E9"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 18"
+    Padding="12,10">
+                    <Grid
+                        ColumnDefinitions="65,*,100"
+                        ColumnSpacing="5"
+                        VerticalOptions="Center">
+
+                        <Border
+                            Grid.Column="0"
+                            WidthRequest="58"
+                            HeightRequest="58"
+                            BackgroundColor="#E0F6EA"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 29"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+
+                            <Image
+                                Source="status_sparkles.png"
+                                WidthRequest="50"
+                                HeightRequest="35"
+                                Aspect="AspectFit"/>
+
+                        </Border>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="0"
+                            VerticalOptions="Center">
+
+                            <Label
+                                x:Name="TodayAdviceTitleLabel"
+                                Text="Today's Advice"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TranslationX="-70"
+                                TranslationY="-3"
+                                TextColor="#329B63"
+                                LineBreakMode="NoWrap"/>
+
+                            <Label
+                                x:Name="TodayAdviceMainLabel"
+                                Text="Great day for solar energy!"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#102A54"
+                                LineBreakMode="WordWrap"/>
+
+                            <Label
+                                x:Name="TodayAdviceDescriptionLabel"
+                                Text="Solar production is high right now."
+                                FontSize="11"
+                                TextColor="#26354A"
+                                LineBreakMode="WordWrap"/>
+
+                            <Label
+    x:Name="TodayAdviceBestTimeTitleLabel"
+    Text="Best time for heavy appliances:"
+    FontSize="11"
+    TextColor="#26354A"
+    LineBreakMode="WordWrap"/>
+                            <Label
+                                x:Name="TodayAdviceBestTimeLabel"
+                                Text="11:00 AM - 2:00 PM"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                TextColor="#329B63"
+                                LineBreakMode="WordWrap"
+                                HorizontalOptions="Start"/>
+
+                        </VerticalStackLayout>
+
+                        <Image
+                            x:Name="TodayAdviceHouseImage"
+                            Grid.Column="2"
+                            Source="solar_house_sunny.png"
+                            WidthRequest="108"
+                            HeightRequest="100"
+                            TranslationX="-5"
+                            Aspect="AspectFit"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- ================= TOMORROW ================= -->
+
+                <Border
+                    BackgroundColor="#FFFCF5"
+                    Stroke="#F1E8D8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12,10"
+                    HeightRequest="170">
+
+                    <Grid
+                        RowDefinitions="35,*"
+                        RowSpacing="0">
+
+                        <Label
+                            Grid.Row="0"
+                            Text="Tomorrow's Weather Alert"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#E58A20"
+                            HorizontalOptions="Start"
+                            VerticalOptions="Center"
+                            LineBreakMode="NoWrap"/>
+
+                        <Grid
+                            Grid.Row="1"
+                            ColumnDefinitions="65,*,90"
+                            ColumnSpacing="5"
+                            TranslationY="-5"
+                            VerticalOptions="Center">
+
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="58"
+                                HeightRequest="58"
+                                BackgroundColor="#FFF0D9"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 29"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Image
+                                    x:Name="TomorrowAlertIcon"
+                                    Source="orange_cloude.png"
+                                    WidthRequest="50"
+                                    HeightRequest="35"
+                                    Aspect="AspectFit"/>
+
+                            </Border>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="0"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    x:Name="TomorrowWeatherTitleLabel"
+                                    Text="Weather forecast"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    LineBreakMode="WordWrap"/>
+
+                                <Label
+                                    x:Name="TomorrowWeatherDescriptionLabel"
+                                    Text="Checking tomorrow's weather..."
+                                    FontSize="11"
+                                    TextColor="#26354A"
+                                    LineBreakMode="WordWrap"/>
+
+                                <Label
+                                    x:Name="TomorrowWeatherAdviceLabel"
+                                    Text="Checking solar conditions..."
+                                    FontSize="11"
+                                    TextColor="#26354A"
+                                    LineBreakMode="WordWrap"/>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="0"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Image
+                                    x:Name="TomorrowWeatherIcon"
+                                    Source="weather_rain_02.png"
+                                    WidthRequest="65"
+                                    HeightRequest="48"
+                                    Aspect="AspectFit"/>
+
+                                <Label
+                                    x:Name="TomorrowRainProbabilityLabel"
+                                    Text="--%"
+                                    FontSize="24"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    Text="Rain Probability"
+                                    FontSize="11"
+                                    TextColor="#26354A"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    x:Name="TomorrowTemperatureLabel"
+                                    Text="--° / --°"
+                                    FontSize="12"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- ================= 3-DAY OUTLOOK ================= -->
+
+                <Border
+                    BackgroundColor="#FFFFFF"
+                    Stroke="#E5E8ED"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12,10"
+                    HeightRequest="165">
+
+                    <Grid
+                        RowDefinitions="30,*"
+                        RowSpacing="5">
+
+                        <Label
+                            Grid.Row="0"
+                            Text="3-Day Weather Outlook"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#102A54"
+                            VerticalOptions="Center"
+                            LineBreakMode="NoWrap"/>
+
+                        <Grid
+                            Grid.Row="1"
+                            ColumnDefinitions="*,*,*,2.4*"
+                            ColumnSpacing="4">
+
+                            <!-- DAY 1 -->
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Spacing="2"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    x:Name="Day1Label"
+                                    Text="Wed"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Image
+                                    x:Name="Day1WeatherIcon"
+                                    Source="weather_rain_02.png"
+                                    WidthRequest="42"
+                                    HeightRequest="38"
+                                    Aspect="AspectFit"/>
+
+                                <Label
+                                    x:Name="Day1TemperatureLabel"
+                                    Text="27° / 21°"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    x:Name="Day1ConditionLabel"
+                                    Text="Rain"
+                                    FontSize="10"
+                                    TextColor="#26354A"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                            <BoxView
+                                Grid.Column="0"
+                                WidthRequest="1"
+                                BackgroundColor="#E5E8ED"
+                                HorizontalOptions="End"
+                                VerticalOptions="Fill"
+                                Margin="0,5,0,5"/>
+
+                            <!-- DAY 2 -->
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="2"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    x:Name="Day2Label"
+                                    Text="Thu"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Image
+                                    x:Name="Day2WeatherIcon"
+                                    Source="weather_rain_02.png"
+                                    WidthRequest="42"
+                                    HeightRequest="38"
+                                    Aspect="AspectFit"/>
+
+                                <Label
+                                    x:Name="Day2TemperatureLabel"
+                                    Text="26° / 20°"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    x:Name="Day2ConditionLabel"
+                                    Text="Rain"
+                                    FontSize="10"
+                                    TextColor="#26354A"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                            <BoxView
+                                Grid.Column="1"
+                                WidthRequest="1"
+                                BackgroundColor="#E5E8ED"
+                                HorizontalOptions="End"
+                                VerticalOptions="Fill"
+                                Margin="0,5,0,5"/>
+
+                            <!-- DAY 3 -->
+
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="2"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    x:Name="Day3Label"
+                                    Text="Fri"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Image
+                                    x:Name="Day3WeatherIcon"
+                                    Source="weather_rain_02.png"
+                                    WidthRequest="42"
+                                    HeightRequest="38"
+                                    Aspect="AspectFit"/>
+
+                                <Label
+                                    x:Name="Day3TemperatureLabel"
+                                    Text="28° / 21°"
+                                    FontSize="11"
+                                    FontAttributes="Bold"
+                                    TextColor="#102A54"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    x:Name="Day3ConditionLabel"
+                                    Text="Cloudy"
+                                    FontSize="10"
+                                    TextColor="#26354A"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                            <!-- WARNING -->
+
+                            <Border
+                                Grid.Column="3"
+                                BackgroundColor="#FFF5F5"
+                                Stroke="#F4DCDC"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 15"
+                                Padding="8,8"
+                                Margin="5,0,0,0"
+                                HeightRequest="125"
+                                TranslationY="-10"
+                                VerticalOptions="Center">
+
+                                <Grid
+                                    RowDefinitions="Auto,*"
+                                    RowSpacing="5">
+
+                                    <Grid
+                                        Grid.Row="0"
+                                        ColumnDefinitions="28,*"
+                                        ColumnSpacing="4">
+
+                                        <Label
+                                            Grid.Column="0"
+                                            Text="⚠"
+                                            FontSize="20"
+                                            TextColor="#D92727"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Start"/>
+
+                                        <Label
+                                            x:Name="WeatherWarningTitleLabel"
+                                            Grid.Column="1"
+                                            Text="Weather looks good"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="#A51F1F"
+                                            LineBreakMode="WordWrap"
+                                            VerticalOptions="Center"/>
+
+                                    </Grid>
+
+                                    <VerticalStackLayout
+                                        Grid.Row="1"
+                                        Spacing="1"
+                                        VerticalOptions="Start">
+
+                                        <Label
+                                            x:Name="WeatherWarningDescriptionLabel"
+                                            Text="Checking weather conditions..."
+                                            FontSize="9"
+                                            TextColor="#26354A"
+                                            LineBreakMode="WordWrap"/>
+
+                                        <Label
+                                            x:Name="WeatherWarningAdviceLabel"
+                                            Text="Checking solar conditions..."
+                                            FontSize="9"
+                                            TextColor="#26354A"
+                                            LineBreakMode="WordWrap"/>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                            </Border>
+
+                        </Grid>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!-- ================= RECOMMENDED ACTIONS ================= -->
+
+                <Border
+    BackgroundColor="#F4FBF8"
+    Stroke="#E1F1E9"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 18"
+    Padding="12,10">
+
+                    <VerticalStackLayout
+        Spacing="8">
+
+                        <ScrollView
+    Grid.Row="1"
+    Grid.Column="0"
+    Orientation="Vertical"
+    VerticalScrollBarVisibility="Default"
+    HorizontalScrollBarVisibility="Never">
+
+                            <VerticalStackLayout
+        Spacing="5"
+        Padding="0,0,0,5">
+
+                                <!-- Actions -->
+
+                            </VerticalStackLayout>
+
+                        </ScrollView>
+
+
+                        <!-- ================= HEADER ================= -->
+
+                        <VerticalStackLayout
+            Spacing="0"
+            Margin="0,0,0,4">
+
+                            <Label
+                Text="Recommended Actions"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="#263B55"
+                LineBreakMode="NoWrap"/>
+
+                            <Label
+                Text="What you can do today"
+                FontSize="12"
+                FontAttributes="Bold"
+                TextColor="#2B9B70"
+                LineBreakMode="NoWrap"/>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- ================= ACTIONS ================= -->
+
+                        <VerticalStackLayout
+            Spacing="6">
+
+                            <!-- ACTION 1 -->
+
+                            <Grid
+                ColumnDefinitions="20,*"
+                ColumnSpacing="6">
+
+                                <Border
+                    Grid.Column="0"
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    BackgroundColor="#20A86B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    VerticalOptions="Center">
+
+                                    <Label
+                        Text="✓"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2EEE8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="6,5"
+                    HorizontalOptions="Fill">
+
+                                    <Grid
+                        ColumnDefinitions="38,*"
+                        ColumnSpacing="6">
+
+                                        <Border
+                            Grid.Column="0"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            BackgroundColor="#E9F8F0"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 17"
+                            VerticalOptions="Center">
+
+                                            <Image
+                                Source="appliance_washing_machine.png"
+                                WidthRequest="30"
+                                HeightRequest="30"
+                                Aspect="AspectFit"/>
+                                        </Border>
+
+                                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="1"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                x:Name="RecommendationAction1TitleLabel"
+                                Text="Run washing machine or dishwasher."
+                                FontSize="10"
+                                FontAttributes="Bold"
+                                TextColor="#263B55"
+                                LineBreakMode="WordWrap"/>
+
+                                            <Label
+                                x:Name="RecommendationAction1DescriptionLabel"
+                                Text="Use high solar production today."
+                                FontSize="8"
+                                TextColor="#667286"
+                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Border>
+
+                            </Grid>
+
+
+                            <!-- ACTION 2 -->
+
+                            <Grid
+                ColumnDefinitions="20,*"
+                ColumnSpacing="6">
+
+                                <Border
+                    Grid.Column="0"
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    BackgroundColor="#20A86B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    VerticalOptions="Center">
+
+                                    <Label
+                        Text="✓"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2EEE8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="6,5"
+                    HorizontalOptions="Fill">
+
+                                    <Grid
+                        ColumnDefinitions="38,*"
+                        ColumnSpacing="6">
+
+                                        <Border
+                            Grid.Column="0"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            BackgroundColor="#E9F8F0"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 17"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                Text="⚡"
+                                FontSize="21"
+                                TextColor="#20A86B"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"/>
+                                        </Border>
+
+                                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="1"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                x:Name="RecommendationAction2TitleLabel"
+                                Text="Charge your EV."
+                                FontSize="10"
+                                FontAttributes="Bold"
+                                TextColor="#263B55"
+                                LineBreakMode="WordWrap"/>
+
+                                            <Label
+                                x:Name="RecommendationAction2DescriptionLabel"
+                                Text="Ideal time for clean solar energy."
+                                FontSize="8"
+                                TextColor="#667286"
+                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Border>
+
+                            </Grid>
+
+
+                            <!-- ACTION 3 -->
+
+                            <Grid
+                ColumnDefinitions="20,*"
+                ColumnSpacing="6">
+
+                                <Border
+                    Grid.Column="0"
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    BackgroundColor="#20A86B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    VerticalOptions="Center">
+
+                                    <Label
+                        Text="✓"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2EEE8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="6,5"
+                    HorizontalOptions="Fill">
+
+                                    <Grid
+                        ColumnDefinitions="38,*"
+                        ColumnSpacing="6">
+
+                                        <Border
+                            Grid.Column="0"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            BackgroundColor="#E9F8F0"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 17"
+                            VerticalOptions="Center">
+
+                                            <Image
+                                Source="battery_full.png"
+                                WidthRequest="25"
+                                HeightRequest="25"
+                                Aspect="AspectFit"/>
+                                        </Border>
+
+                                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="1"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                x:Name="RecommendationAction3TitleLabel"
+                                Text="Keep your battery fully charged."
+                                FontSize="10"
+                                FontAttributes="Bold"
+                                TextColor="#263B55"
+                                LineBreakMode="WordWrap"/>
+
+                                            <Label
+                                x:Name="RecommendationAction3DescriptionLabel"
+                                Text="Stay prepared for low-production days."
+                                FontSize="8"
+                                TextColor="#667286"
+                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Border>
+
+                            </Grid>
+
+
+                            <!-- ACTION 4 -->
+
+                            <Grid
+                ColumnDefinitions="20,*"
+                ColumnSpacing="6">
+
+                                <Border
+                    Grid.Column="0"
+                    WidthRequest="20"
+                    HeightRequest="20"
+                    BackgroundColor="#20A86B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    VerticalOptions="Center">
+
+                                    <Label
+                        Text="✓"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center"/>
+                                </Border>
+
+                                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#E2EEE8"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="6,5"
+                    HorizontalOptions="Fill">
+
+                                    <Grid
+                        ColumnDefinitions="38,*"
+                        ColumnSpacing="6">
+
+                                        <Border
+                            Grid.Column="0"
+                            WidthRequest="34"
+                            HeightRequest="34"
+                            BackgroundColor="#E9F8F0"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 17"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                Text="❄"
+                                FontSize="21"
+                                TextColor="#20A86B"
+                                HorizontalTextAlignment="Center"
+                                VerticalTextAlignment="Center"/>
+                                        </Border>
+
+                                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="1"
+                            VerticalOptions="Center">
+
+                                            <Label
+                                x:Name="RecommendationAction4TitleLabel"
+                                Text="Pre-cool your home with AC."
+                                FontSize="10"
+                                FontAttributes="Bold"
+                                TextColor="#263B55"
+                                LineBreakMode="WordWrap"/>
+
+                                            <Label
+                                x:Name="RecommendationAction4DescriptionLabel"
+                                Text="Reduce peak-time energy usage."
+                                FontSize="8"
+                                TextColor="#667286"
+                                LineBreakMode="WordWrap"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Border>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- ================= BATTERY ================= -->
+
+                        <VerticalStackLayout
+            HorizontalOptions="Center"
+            Spacing="0"
+            Margin="0,2,0,0">
+
+                            <Image
+                Source="battery_full.png"
+                WidthRequest="48"
+                HeightRequest="60"
+                Aspect="AspectFit"/>
+
+                            <Label
+                Text="92%"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="#27956A"
+                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                Text="Excellent"
+                FontSize="13"
+                FontAttributes="Bold"
+                TextColor="#278C66"
+                HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ================= BEST ENERGY TIMES ================= -->
+
+                <Border
+                    BackgroundColor="#F8FBFF"
+                    Stroke="#E3EAF2"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12,12">
+
+                    <VerticalStackLayout
+                        Spacing="8">
+
+                        <Label
+                            Text="Best Energy Times Today"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            TextColor="#102A54"
+                            HorizontalOptions="Start"
+                            LineBreakMode="NoWrap"/>
+
+                        <Label
+                            Text="When your solar panels produce the most energy"
+                            FontSize="11"
+                            TextColor="#667286"
+                            HorizontalOptions="Start"
+                            LineBreakMode="NoWrap"/>
+
+                        <Grid
+                            ColumnDefinitions="*,*,*,*,*"
+                            Margin="0,8,0,0">
+
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="#D9F4E5"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="Low"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#27956A"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="#BCEBCB"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="Good"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#269966"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <Border
+                                Grid.Column="2"
+                                BackgroundColor="#20A86B"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="9,4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="Peak"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <Border
+                                Grid.Column="3"
+                                BackgroundColor="#FFF0B8"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="Good"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#C47A12"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <Border
+                                Grid.Column="4"
+                                BackgroundColor="#FFD9DC"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="8,4"
+                                HorizontalOptions="Center">
+
+                                <Label
+                                    Text="Low"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="#C52D32"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </Border>
+
+                        </Grid>
+
+                        <Grid
+                            HeightRequest="42">
+
+                            <Border
+                                HeightRequest="13"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 7"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Fill">
+
+                                <Border.Background>
+
+                                    <LinearGradientBrush
+                                        StartPoint="0,0"
+                                        EndPoint="1,0">
+
+                                        <GradientStop Color="#BCEBCB" Offset="0.00"/>
+                                        <GradientStop Color="#73D49B" Offset="0.25"/>
+                                        <GradientStop Color="#20A86B" Offset="0.50"/>
+                                        <GradientStop Color="#F5D45C" Offset="0.70"/>
+                                        <GradientStop Color="#F19A45" Offset="0.84"/>
+                                        <GradientStop Color="#F15B5B" Offset="1.00"/>
+
+                                    </LinearGradientBrush>
+
+                                </Border.Background>
+
+                            </Border>
+
+                            <Border
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                BackgroundColor="#BCEBCB"
+                                Stroke="White"
+                                StrokeThickness="4"
+                                StrokeShape="RoundRectangle 11"
+                                HorizontalOptions="Start"
+                                VerticalOptions="Center"
+                                Margin="28,0,0,0"/>
+
+                            <Border
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                BackgroundColor="#55C889"
+                                Stroke="White"
+                                StrokeThickness="4"
+                                StrokeShape="RoundRectangle 11"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                TranslationX="-82"/>
+
+                            <Border
+                                WidthRequest="30"
+                                HeightRequest="30"
+                                BackgroundColor="#15945E"
+                                Stroke="White"
+                                StrokeThickness="5"
+                                StrokeShape="RoundRectangle 15"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                            <Border
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                BackgroundColor="#F5C94C"
+                                Stroke="White"
+                                StrokeThickness="4"
+                                StrokeShape="RoundRectangle 11"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                TranslationX="82"/>
+
+                            <Border
+                                WidthRequest="22"
+                                HeightRequest="22"
+                                BackgroundColor="#EF5555"
+                                Stroke="White"
+                                StrokeThickness="4"
+                                StrokeShape="RoundRectangle 11"
+                                HorizontalOptions="End"
+                                VerticalOptions="Center"
+                                Margin="0,0,28,0"/>
+
+                        </Grid>
+
+                        <Grid
+                            ColumnDefinitions="*,*,*,*,*"
+                            Margin="0,-3,0,0">
+
+                            <Label
+                               x:Name="EnergyTime8Label"
+                                Grid.Column="0"
+                                Text="8 AM"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EnergyTime10Label"
+                                Grid.Column="1"
+                                Text="10 AM"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EnergyTime12Label"
+                                Grid.Column="2"
+                                Text="12 PM"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#15945E"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EnergyTime2Label"
+                                Grid.Column="3"
+                                Text="2 PM"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                x:Name="EnergyTime4Label"
+                                Grid.Column="4"
+                                Text="4 PM"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#64748B"
+                                HorizontalTextAlignment="Center"/>
+
+                        </Grid>
+
+                        <Border
+    BackgroundColor="#DDF6EB"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 22"
+    Padding="12,7"
+    Margin="0,5,0,0"
+    HorizontalOptions="Fill">
+
+                            <Grid
+        ColumnDefinitions="Auto,*"
+        ColumnSpacing="7">
+
+                                <Label
+            Grid.Column="0"
+            Text="🌿"
+            FontSize="15"
+            VerticalTextAlignment="Center"
+            HorizontalTextAlignment="Center"/>
+
+                                <Label
+            Grid.Column="1"
+            x:Name="BestEnergyMessageLabel"
+            Text="Best time for high-energy appliances"
+            FontSize="9.5"
+            FontAttributes="Bold"
+            TextColor="#15945E"
+            VerticalTextAlignment="Center"
+            LineBreakMode="WordWrap"
+            HorizontalOptions="Fill"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- ================= RECENT ALERTS ================= -->
+                <Border
+    x:Name="RecentAlertsSection"
+    BackgroundColor="#FFFFFF"
+    Stroke="#E5E8ED"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 18"
+    Padding="14,12">
+
+                    <VerticalStackLayout
+        Spacing="9">
+
+                        <!-- TITLE -->
+
+                        <HorizontalStackLayout
+            Spacing="10"
+            VerticalOptions="Center">
+
+                            <Border
+                WidthRequest="42"
+                HeightRequest="42"
+                BackgroundColor="#E3F7EF"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 21">
+
+                                <Image
+                    Source="notification.png"
+                    WidthRequest="28"
+                    HeightRequest="28"
+                    Aspect="AspectFit"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout
+                Spacing="0"
+                VerticalOptions="Center">
+
+                                <Label
+                    Text="Recent Alerts"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#102A54"
+                    LineBreakMode="NoWrap"/>
+
+                                <Label
+                    Text="Stay updated with your solar system"
+                    FontSize="11"
+                    TextColor="#64748B"
+                    LineBreakMode="NoWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </HorizontalStackLayout>
+
+
+                        <!-- ================= DYNAMIC ALERTS ================= -->
+
+                        <ScrollView
+            VerticalOptions="Fill"
+            VerticalScrollBarVisibility="Never"
+            HorizontalScrollBarVisibility="Never">
+
+                            <VerticalStackLayout
+                x:Name="RecentAlertsContainer"
+                Spacing="7"
+                Padding="0,2,0,2"/>
+
+                        </ScrollView>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- ================= WEEKLY SAVINGS ================= -->
+
+                <Border
+                    BackgroundColor="#FFFFFF"
+                    Stroke="#E5EBF0"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="16,15"
+                    HeightRequest="365">
+
+                    <Grid
+                        RowDefinitions="55,72,*"
+                        RowSpacing="8">
+
+                        <Grid
+                            Grid.Row="0"
+                            ColumnDefinitions="50,*,Auto"
+                            ColumnSpacing="9">
+
+                            <Border
+                                Grid.Column="0"
+                                WidthRequest="50"
+                                HeightRequest="50"
+                                BackgroundColor="#DDF5EA"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 25"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="$"
+                                    FontSize="25"
+                                    FontAttributes="Bold"
+                                    TextColor="#2EAF7D"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"/>
+
+                            </Border>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="1"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="Weekly Savings"
+                                    FontSize="19"
+                                    FontAttributes="Bold"
+                                    TextColor="#123B5D"
+                                    LineBreakMode="NoWrap"/>
+
+                                <Label
+                                    Text="Your estimated savings from solar energy"
+                                    FontSize="11"
+                                    TextColor="#687B95"
+                                    LineBreakMode="NoWrap"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <Grid
+                            Grid.Row="1"
+                            ColumnDefinitions="*,1,*"
+                            ColumnSpacing="12"
+                            VerticalOptions="Center">
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Spacing="0"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    Text="Total Savings"
+                                    FontSize="13"
+                                    TextColor="#687B95"
+                                    HorizontalTextAlignment="Center"/>
+
+                                <Label
+                                    Text="$24.60"
+                                    FontSize="28"
+                                    FontAttributes="Bold"
+                                    TextColor="#2EAF7D"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                            <BoxView
+                                Grid.Column="1"
+                                WidthRequest="1"
+                                HeightRequest="55"
+                                BackgroundColor="#E5EBF0"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="3"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+
+                                <Border
+                                    BackgroundColor="#DDF5EA"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20"
+                                    Padding="13,5"
+                                    HorizontalOptions="Center">
+
+                                    <Label
+                                        Text="↑ 18%"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="#2EAF7D"
+                                        HorizontalTextAlignment="Center"/>
+
+                                </Border>
+
+                                <Label
+                                    Text="vs. Last Week"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="#687B95"
+                                    HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <GraphicsView
+                            Grid.Row="2"
+                            x:Name="SavingsChart"
+                            HeightRequest="195"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill"/>
+
+                    </Grid>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+        <!-- ===================================================== -->
+        <!-- BOTTOM NAVIGATION BAR -->
+        <!-- ===================================================== -->
+
+        <Border Grid.Row="2"
+        VerticalOptions="End"
+        BackgroundColor="White"
+        HeightRequest="72"
+        Padding="8,5"
+        StrokeThickness="0"
+        ZIndex="5">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,-2"
+                Radius="8"
+                Opacity="0.10"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+          ColumnSpacing="2">
+
+                <!-- DASHBOARD -->
+                <VerticalStackLayout Grid.Column="0"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDashboardClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="home_icon.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Dashboard"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-7,0,9"/>
+                </VerticalStackLayout>
+
+
+                <!-- MONITOR -->
+                <VerticalStackLayout Grid.Column="1"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMonitorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="momotoring_iconpng.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Monitor"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-7,0,9"/>
+                </VerticalStackLayout>
+
+
+                <!-- PLANNER -->
+                <VerticalStackLayout Grid.Column="2"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPlannerClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="planner_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Planner"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-1,0,0"/>
+                </VerticalStackLayout>
+
+
+                <!-- ADVISOR ACTIVE -->
+                <VerticalStackLayout Grid.Column="3"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAdvisorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="advisor_green.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Advisor"
+                   FontSize="10"
+                   FontAttributes="Bold"
+                   TextColor="#059669"
+                   HorizontalOptions="Center"
+                   Margin="0,-1,0,0"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+
+        <!-- ===================================================== -->
+        <!-- FLOATING SOLAR COPILOT -->
+        <!-- ===================================================== -->
+
+        <Border Grid.RowSpan="3"
+        WidthRequest="64"
+        HeightRequest="64"
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Margin="0,0,18,82"
+        BackgroundColor="White"
+        Stroke="#E5E7EB"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 32"
+        ZIndex="20">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,3"
+                Radius="8"
+                Opacity="0.18"/>
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCopilotClicked"/>
+            </Border.GestureRecognizers>
+
+            <Image Source="logo_notification.png"
+           WidthRequest="70"
+           HeightRequest="70"
+           TranslationY="-3"
+           TranslationX="-1"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"/>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

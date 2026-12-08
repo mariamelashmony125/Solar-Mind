@@ -1,0 +1,2638 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Solar_Mind_AI.MonitoringPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundImageSource="monitoring.jpeg">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- ========================= -->
+        <!-- FIXED HEADER -->
+        <!-- ========================= -->
+
+        <VerticalStackLayout
+        Grid.Row="0"
+        Spacing="15"
+        Padding="20,1,20,0">
+
+            <!-- HEADER -->
+            <Grid
+            ColumnDefinitions="50,180,*,50"
+            HeightRequest="75"
+            Margin="0,5,0,0">
+
+                <!-- MENU -->
+                <Image
+                        Source="menu.png"
+                        WidthRequest="35"
+                        HeightRequest="100"
+                        Aspect="AspectFit"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        TranslationX="0"
+                        TranslationY="3"/>
+
+                <!-- LOGO IMAGE -->
+                <Image
+                        Grid.Column="1"
+                        Source="logo_monitor_transparent.png"
+                        HeightRequest="110"
+                        WidthRequest="300"
+                        Aspect="AspectFit"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Margin="10,0,0,0"
+                        TranslationX="-120"
+                        TranslationY="25"/>
+
+                <!-- NOTIFICATION -->
+                <Grid
+                        Grid.Column="3"
+                        WidthRequest="42"
+                        HeightRequest="42"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center">
+
+                    <Image
+                            Source="notification.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center"/>
+
+                   
+
+                        
+                    
+
+                </Grid>
+
+            </Grid>
+
+
+            <!-- PAGE TITLE -->
+
+            <VerticalStackLayout
+            Spacing="3"
+            Margin="0,18,0,5">
+
+                <Label
+                Text="Smart Monitoring"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#173B64"
+                TranslationY="-3"/>
+
+                <Label
+                Text="Real-time overview of all your solar panels"
+                FontSize="10"
+                TextColor="#64748B"
+                TranslationY="-3"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+
+        <!-- ========================= -->
+        <!-- SCROLLABLE CONTENT -->
+        <!-- ========================= -->
+
+        <ScrollView
+        Grid.Row="1"
+        VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+            Spacing="15"
+            Padding="20,0,20,100">
+
+                <!-- ========================= -->
+                <!-- SYSTEM STATUS -->
+                <!-- ========================= -->
+
+                <Border
+    BackgroundColor="White"
+    StrokeThickness="0"
+    Padding="10"
+    StrokeShape="RoundRectangle 18">
+
+                    <Border.Shadow>
+                        <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="10"
+            Opacity="0.10"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <!-- TITLE -->
+                        <Label
+            Text="System Status"
+            FontSize="13"
+            FontAttributes="Bold"
+            TextColor="#173B64"
+            Margin="5,0,0,2"/>
+
+
+                        <!-- HORIZONTAL SCROLL -->
+                        <ScrollView
+            Orientation="Horizontal"
+            HorizontalScrollBarVisibility="Never"
+            HorizontalOptions="Fill">
+
+                            <HorizontalStackLayout
+                Spacing="8">
+
+                                <!-- TOTAL PANELS -->
+                                <Border
+                    BackgroundColor="#F1F8FE"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="total_panels.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Total Panels"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="12"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Panels"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+
+                                <!-- ONLINE -->
+                                <Border
+                    BackgroundColor="#F0FAF3"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="online.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Online"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="5"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Panels"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+
+                                <!-- WARNING -->
+                                <Border
+                    BackgroundColor="#FFF9E8"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="warning.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Warning"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="4"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Panel"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+
+                                <!-- OFFLINE -->
+                                <Border
+                    BackgroundColor="#FFF2F2"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="offline.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Offline"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="3"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Panel"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+
+                                <!-- TOTAL POWER -->
+                                <Border
+                    BackgroundColor="#F0FAFD"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="total_power.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Total Power"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="8.62 kW"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Now"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+
+                                <!-- EFFICIENCY -->
+                                <Border
+                    BackgroundColor="#F6F2FF"
+                    WidthRequest="82"
+                    HeightRequest="105"
+                    Padding="6"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12">
+
+                                    <VerticalStackLayout
+                        Spacing="4"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                                        <Image
+                            Source="efficiency.png"
+                            WidthRequest="28"
+                            HeightRequest="28"
+                            Aspect="AspectFit"/>
+
+                                        <Label
+                            Text="Efficiency"
+                            FontSize="8"
+                            TextColor="#64748B"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="92%"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"
+                            HorizontalTextAlignment="Center"/>
+
+                                        <Label
+                            Text="Average"
+                            FontSize="7"
+                            TextColor="#94A3B8"
+                            HorizontalTextAlignment="Center"/>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </HorizontalStackLayout>
+
+                        </ScrollView>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- ========================= -->
+                <!-- PANEL STATUS FILTER -->
+                <!-- ========================= -->
+
+                <Border
+    HeightRequest="42"
+    BackgroundColor="White"
+    StrokeThickness="0"
+    Padding="10,0"
+    StrokeShape="RoundRectangle 14">
+
+                    <Border.Shadow>
+                        <Shadow
+            Brush="Black"
+            Offset="0,2"
+            Radius="8"
+            Opacity="0.08"/>
+                    </Border.Shadow>
+
+                    <Grid
+        ColumnDefinitions="*,Auto"
+        VerticalOptions="Fill">
+
+                        <!-- ========================= -->
+                        <!-- PANEL STATUS FILTER -->
+                        <!-- ========================= -->
+
+                        <Border
+    HeightRequest="42"
+    BackgroundColor="White"
+    StrokeThickness="0"
+    Padding="10,0"
+    StrokeShape="RoundRectangle 14">
+
+                            <Border.Shadow>
+                                <Shadow
+            Brush="Black"
+            Offset="0,2"
+            Radius="8"
+            Opacity="0.08"/>
+                            </Border.Shadow>
+
+                            <!-- CURRENT / DEFAULT STATUS -->
+
+                            <Picker
+    x:Name="PanelStatusPicker"
+    SelectedIndex="0"
+    FontSize="12"
+    TextColor="#173B64"
+    TitleColor="#173B64"
+    BackgroundColor="Transparent"
+    HorizontalOptions="Fill"
+    VerticalOptions="Center"
+    SelectedIndexChanged="PanelStatusPicker_SelectedIndexChanged">
+
+                                <Picker.Items>
+
+                                    <x:String>All Status (12)</x:String>
+                                    <x:String>Online (5)</x:String>
+                                    <x:String>Warning (4)</x:String>
+                                    <x:String>Offline (3)</x:String>
+
+                                </Picker.Items>
+
+                            </Picker>
+
+                        </Border>
+                        <!-- DROPDOWN ARROW -->
+                        <Label
+            Grid.Column="1"
+            Text="⌄"
+            FontSize="18"
+            FontAttributes="Bold"
+            TextColor="#64748B"
+            VerticalOptions="Center"
+            HorizontalOptions="End"
+            Margin="0,0,4,2"/>
+
+                    </Grid>
+
+                </Border>
+                <!-- ========================= -->
+                <!-- PANEL CARDS -->
+                <!-- ========================= -->
+
+                <Grid
+                    x:Name="PanelsGrid"
+    ColumnDefinitions="*,*"
+    RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+    ColumnSpacing="12"
+    RowSpacing="12">
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 01 -->
+                    <!-- ========================= -->
+
+                    <Border
+                        x:Name="Panel01"
+        Grid.Row="0"
+        Grid.Column="0"
+        BackgroundColor="White"
+        Padding="10"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+                Brush="Black"
+                Offset="0,3"
+                Radius="9"
+                Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                    Text="Panel 01"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="3">
+
+                                    <BoxView
+                        WidthRequest="7"
+                        HeightRequest="7"
+                        CornerRadius="4"
+                        Color="#4CAF50"
+                        VerticalOptions="Center"/>
+
+                                    <Label
+                        Text="Online"
+                        FontSize="8"
+                        TextColor="#4CAF50"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+
+                            <Image
+                Source="panel.png"
+                HeightRequest="78"
+                Aspect="AspectFit"/>
+
+
+                            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="8"
+                RowSpacing="8">
+
+                                <!-- Temperature -->
+
+                                <HorizontalStackLayout Spacing="5">
+
+                                    <Image
+                        Source="temperature.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="45°C"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Temperature"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <!-- Voltage -->
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="voltage.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="312 V"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Voltage"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <!-- Current -->
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="current.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="8.2 A"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Current"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <!-- Power -->
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="power.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="2.56 kW"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Power"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+
+                            <BoxView
+                HeightRequest="1"
+                BackgroundColor="#E5E7EB"
+                Margin="0,3"/>
+
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                    Source="last_cleaned.png"
+                    WidthRequest="16"
+                    HeightRequest="16"
+                    VerticalOptions="Center"/>
+
+                                <Label
+                    Grid.Column="1"
+                    Text="May 12, 2025"
+                    FontSize="8"
+                    TextColor="#64748B"
+                    HorizontalTextAlignment="End"
+                    VerticalOptions="Center"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 02 -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel02"
+        Grid.Row="0"
+        Grid.Column="1"
+        BackgroundColor="White"
+        Padding="10"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+                Brush="Black"
+                Offset="0,3"
+                Radius="9"
+                Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                    Text="Panel 02"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="3">
+
+                                    <BoxView
+                        WidthRequest="7"
+                        HeightRequest="7"
+                        CornerRadius="4"
+                        Color="#4CAF50"
+                        VerticalOptions="Center"/>
+
+                                    <Label
+                        Text="Online"
+                        FontSize="8"
+                        TextColor="#4CAF50"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+                Source="panel.png"
+                HeightRequest="78"
+                Aspect="AspectFit"/>
+
+
+                            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="8"
+                RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+
+                                    <Image
+                        Source="temperature.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="43°C"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Temperature"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="voltage.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="311 V"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Voltage"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="current.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="8.0 A"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Current"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="power.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="2.49 kW"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Power"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+
+                            <BoxView
+                HeightRequest="1"
+                BackgroundColor="#E5E7EB"
+                Margin="0,3"/>
+
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                    Source="last_cleaned.png"
+                    WidthRequest="16"
+                    HeightRequest="16"/>
+
+                                <Label
+                    Grid.Column="1"
+                    Text="May 10, 2025"
+                    FontSize="8"
+                    TextColor="#64748B"
+                    HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+                    <!-- ========================= -->
+                    <!-- PANEL 03 - WARNING -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel03"
+    Grid.Row="1"
+    Grid.Column="0"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="9"
+            Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 03"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="3">
+
+                                    <BoxView
+                    WidthRequest="7"
+                    HeightRequest="7"
+                    CornerRadius="4"
+                    Color="#F59E0B"
+                    VerticalOptions="Center"/>
+
+                                    <Label
+                    Text="Warning"
+                    FontSize="8"
+                    TextColor="#F59E0B"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image
+                    Source="temperature.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="58°C"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#F59E0B"/>
+
+                                        <Label
+                        Text="Temperature"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="voltage.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="308 V"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Voltage"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="current.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="6.1 A"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Current"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="power.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="1.88 kW"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Power"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView
+            HeightRequest="1"
+            BackgroundColor="#E5E7EB"
+            Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                Source="last_cleaned.png"
+                WidthRequest="16"
+                HeightRequest="16"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="Apr 28, 2025"
+                FontSize="8"
+                TextColor="#64748B"
+                HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 04 -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel04"
+    Grid.Row="1"
+    Grid.Column="1"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="9"
+            Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 04"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="3">
+
+                                    <BoxView
+                    WidthRequest="7"
+                    HeightRequest="7"
+                    CornerRadius="4"
+                    Color="#4CAF50"/>
+
+                                    <Label
+                    Text="Online"
+                    FontSize="8"
+                    TextColor="#4CAF50"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image
+                    Source="temperature.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="42°C"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Temperature"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="voltage.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="314 V"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Voltage"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="current.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="8.2 A"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Current"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="power.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label
+                        Text="2.57 kW"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Power"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView
+            HeightRequest="1"
+            BackgroundColor="#E5E7EB"
+            Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                Source="last_cleaned.png"
+                WidthRequest="16"
+                HeightRequest="16"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="May 08, 2025"
+                FontSize="8"
+                TextColor="#64748B"
+                HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 05 - WARNING -->
+                    <!-- ========================= -->
+
+                    <Border
+    x:Name="Panel05"
+    Grid.Row="2"
+    Grid.Column="0"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,3" Radius="9" Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 05"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="4">
+
+                                    <BoxView
+                    WidthRequest="10"
+                    HeightRequest="10"
+                    CornerRadius="5"
+                    Color="#F59E0B"
+                    VerticalOptions="Center"/>
+
+                                    <Label
+                    Text="Warning"
+                    FontSize="8"
+                    TextColor="#F59E0B"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image Source="temperature.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="61°C" FontSize="10" FontAttributes="Bold" TextColor="#F59E0B"/>
+                                        <Label Text="Temperature" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                    <Image Source="voltage.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="306 V" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Voltage" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                    <Image Source="current.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="6.0 A" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Current" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                                    <Image Source="power.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="1.84 kW" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Power" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                Source="last_cleaned.png"
+                WidthRequest="16"
+                HeightRequest="16"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="May 06, 2025"
+                FontSize="8"
+                TextColor="#F59E0B"
+                HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- ========================= -->
+                    <!-- PANEL 06 -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel06"
+    Grid.Row="2"
+    Grid.Column="1"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="9"
+            Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="Panel 06"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="#173B64"/>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="3">
+
+                                    <BoxView WidthRequest="7"
+                         HeightRequest="7"
+                         CornerRadius="4"
+                         Color="#4CAF50"/>
+
+                                    <Label Text="Online"
+                       FontSize="8"
+                       TextColor="#4CAF50"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image Source="panel.png"
+               HeightRequest="78"
+               Aspect="AspectFit"/>
+
+                            <Grid ColumnDefinitions="*,*"
+              RowDefinitions="Auto,Auto"
+              ColumnSpacing="8"
+              RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image Source="temperature.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="42°C"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Temperature"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                    <Image Source="voltage.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="314 V"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Voltage"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                    <Image Source="current.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="8.2 A"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Current"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1"
+                                   Grid.Column="1"
+                                   Spacing="5">
+                                    <Image Source="power.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="2.57 kW"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Power"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                 BackgroundColor="#E5E7EB"
+                 Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Image Source="last_cleaned.png"
+                   WidthRequest="16"
+                   HeightRequest="16"/>
+
+                                <Label Grid.Column="1"
+                   Text="May 08, 2025"
+                   FontSize="8"
+                   TextColor="#64748B"
+                   HorizontalTextAlignment="End"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 07 - WARNING -->
+                    <!-- ========================= -->
+
+                    <Border
+                        x:Name="Panel07"
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        BackgroundColor="White"
+                        Padding="10"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,3" Radius="9" Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 07"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="4">
+
+                                    <BoxView
+                    WidthRequest="10"
+                    HeightRequest="10"
+                    CornerRadius="5"
+                    Color="#F59E0B"/>
+
+                                    <Label
+                    Text="Warning"
+                    FontSize="8"
+                    TextColor="#F59E0B"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image Source="temperature.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="56°C" FontSize="10" FontAttributes="Bold" TextColor="#F59E0B"/>
+                                        <Label Text="Temperature" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                    <Image Source="voltage.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="309 V" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Voltage" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                    <Image Source="current.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="6.5 A" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Current" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                                    <Image Source="power.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="1.91 kW" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Power" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image Source="last_cleaned.png" WidthRequest="16" HeightRequest="16"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="May 03, 2025"
+                FontSize="8"
+                TextColor="#F59E0B"
+                HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 09 -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel09"
+    Grid.Row="4"
+    Grid.Column="0"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow Brush="Black"
+                Offset="0,3"
+                Radius="9"
+                Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Text="Panel 09"
+                   FontSize="11"
+                   FontAttributes="Bold"
+                   TextColor="#173B64"/>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="3">
+
+                                    <BoxView WidthRequest="7"
+                         HeightRequest="7"
+                         CornerRadius="4"
+                         Color="#4CAF50"/>
+
+                                    <Label Text="Online"
+                       FontSize="8"
+                       TextColor="#4CAF50"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image Source="panel.png"
+               HeightRequest="78"
+               Aspect="AspectFit"/>
+
+                            <Grid ColumnDefinitions="*,*"
+              RowDefinitions="Auto,Auto"
+              ColumnSpacing="8"
+              RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image Source="temperature.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="43°C"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Temperature"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                    <Image Source="voltage.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="312 V"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Voltage"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                    <Image Source="current.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="8.1 A"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Current"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1"
+                                   Grid.Column="1"
+                                   Spacing="5">
+                                    <Image Source="power.png"
+                       WidthRequest="17"
+                       HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="2.52 kW"
+                           FontSize="10"
+                           FontAttributes="Bold"
+                           TextColor="#173B64"/>
+                                        <Label Text="Power"
+                           FontSize="7"
+                           TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                 BackgroundColor="#E5E7EB"
+                 Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Image Source="last_cleaned.png"
+                   WidthRequest="16"
+                   HeightRequest="16"/>
+
+                                <Label Grid.Column="1"
+                   Text="May 06, 2025"
+                   FontSize="8"
+                   TextColor="#64748B"
+                   HorizontalTextAlignment="End"/>
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 10 - WARNING -->
+                    <!-- ========================= -->
+
+                    <Border
+    x:Name="Panel10"
+    Grid.Row="4"
+    Grid.Column="1"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,3" Radius="9" Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 10"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="4">
+
+                                    <BoxView
+                    WidthRequest="10"
+                    HeightRequest="10"
+                    CornerRadius="5"
+                    Color="#F59E0B"/>
+
+                                    <Label
+                    Text="Warning"
+                    FontSize="8"
+                    TextColor="#F59E0B"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image Source="panel.png"
+                                   HeightRequest="78"
+                                   Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Image Source="temperature.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="60°C" FontSize="10" FontAttributes="Bold" TextColor="#F59E0B"/>
+                                        <Label Text="Temperature" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="1" Spacing="5">
+                                    <Image Source="voltage.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="307 V" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Voltage" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Spacing="5">
+                                    <Image Source="current.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="6.2 A" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Current" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="1" Spacing="5">
+                                    <Image Source="power.png" WidthRequest="17" HeightRequest="17"/>
+                                    <VerticalStackLayout Spacing="0">
+                                        <Label Text="1.87 kW" FontSize="10" FontAttributes="Bold" TextColor="#173B64"/>
+                                        <Label Text="Power" FontSize="7" TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1" BackgroundColor="#E5E7EB" Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image Source="last_cleaned.png" WidthRequest="16" HeightRequest="16"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="May 01, 2025"
+                FontSize="8"
+                TextColor="#F59E0B"
+                HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 11  OFFLINE -->
+                    <!-- ========================= -->
+
+                    <Border
+    x:Name="Panel11"
+    Grid.Row="5"
+    Grid.Column="0"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="9"
+            Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 11"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="4">
+
+                                    <BoxView
+                    WidthRequest="10"
+                    HeightRequest="10"
+                    CornerRadius="5"
+                    Color="#EF4444"
+                    VerticalOptions="Center"/>
+
+                                    <Label
+                    Text="Offline"
+                    FontSize="8"
+                    TextColor="#EF4444"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="offline_panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+
+                                    <Image
+                    Source="temperature.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="--°C"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Temperature"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="voltage.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- V"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Voltage"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="current.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- A"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Current"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="power.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- kW"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Power"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView
+            HeightRequest="1"
+            BackgroundColor="#E5E7EB"
+            Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                Source="last_cleaned.png"
+                WidthRequest="16"
+                HeightRequest="16"
+                VerticalOptions="Center"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="Apr 18, 2025"
+                FontSize="8"
+                FontAttributes="Bold"
+                TextColor="#EF4444"
+                HorizontalTextAlignment="End"
+                VerticalOptions="Center"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 12  OFFLINE -->
+                    <!-- ========================= -->
+
+                    <Border
+    x:Name="Panel12"
+    Grid.Row="5"
+    Grid.Column="1"
+    BackgroundColor="White"
+    Padding="10"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+            Brush="Black"
+            Offset="0,3"
+            Radius="9"
+            Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                Text="Panel 12"
+                FontSize="11"
+                FontAttributes="Bold"
+                TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="4">
+
+                                    <BoxView
+                    WidthRequest="10"
+                    HeightRequest="10"
+                    CornerRadius="5"
+                    Color="#EF4444"
+                    VerticalOptions="Center"/>
+
+                                    <Label
+                    Text="Offline"
+                    FontSize="8"
+                    TextColor="#EF4444"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <Image
+            Source="offline_panel.png"
+            HeightRequest="78"
+            Aspect="AspectFit"/>
+
+                            <Grid
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto,Auto"
+            ColumnSpacing="8"
+            RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+
+                                    <Image
+                    Source="temperature.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="--°C"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Temperature"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="voltage.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- V"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Voltage"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="current.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- A"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Current"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout
+                Grid.Row="1"
+                Grid.Column="1"
+                Spacing="5">
+
+                                    <Image
+                    Source="power.png"
+                    WidthRequest="17"
+                    HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                        Text="-- kW"
+                        FontSize="10"
+                        FontAttributes="Bold"
+                        TextColor="#173B64"/>
+
+                                        <Label
+                        Text="Power"
+                        FontSize="7"
+                        TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+                            <BoxView
+            HeightRequest="1"
+            BackgroundColor="#E5E7EB"
+            Margin="0,3"/>
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                Source="last_cleaned.png"
+                WidthRequest="16"
+                HeightRequest="16"
+                VerticalOptions="Center"/>
+
+                                <Label
+                Grid.Column="1"
+                Text="Apr 15, 2025"
+                FontSize="8"
+                FontAttributes="Bold"
+                TextColor="#EF4444"
+                HorizontalTextAlignment="End"
+                VerticalOptions="Center"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ========================= -->
+                    <!-- PANEL 08 OFFLINE -->
+                    <!-- ========================= -->
+
+                    <Border
+                         x:Name="Panel08"
+        Grid.Row="3"
+        Grid.Column="1"
+        BackgroundColor="White"
+        Padding="10"
+        StrokeThickness="0"
+        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+                Brush="Black"
+                Offset="0,3"
+                Radius="9"
+                Opacity="0.08"/>
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label
+                    Text="Panel 08"
+                    FontSize="11"
+                    FontAttributes="Bold"
+                    TextColor="#173B64"/>
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="3">
+
+                                    <BoxView
+                        WidthRequest="7"
+                        HeightRequest="7"
+                        CornerRadius="4"
+                        Color="#EF4444"
+                        VerticalOptions="Center"/>
+
+                                    <Label
+                        Text="Offline"
+                        FontSize="8"
+                        TextColor="#EF4444"/>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+
+                            <!-- OFFLINE PANEL IMAGE -->
+
+                            <Image
+                Source="offline_panel.png"
+                HeightRequest="78"
+                Aspect="AspectFit"/>
+
+
+                            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="8"
+                RowSpacing="8">
+
+                                <HorizontalStackLayout Spacing="5">
+
+                                    <Image
+                        Source="temperature.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="--°C"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Temperature"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="voltage.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="-- V"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Voltage"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="current.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="-- A"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Current"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+
+                                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Spacing="5">
+
+                                    <Image
+                        Source="power.png"
+                        WidthRequest="17"
+                        HeightRequest="17"/>
+
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Label
+                            Text="-- kW"
+                            FontSize="10"
+                            FontAttributes="Bold"
+                            TextColor="#173B64"/>
+
+                                        <Label
+                            Text="Power"
+                            FontSize="7"
+                            TextColor="#64748B"/>
+
+                                    </VerticalStackLayout>
+
+                                </HorizontalStackLayout>
+
+                            </Grid>
+
+
+                            <BoxView
+                HeightRequest="1"
+                BackgroundColor="#E5E7EB"
+                Margin="0,3"/>
+
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Image
+                    Source="last_cleaned.png"
+                    WidthRequest="16"
+                    HeightRequest="16"/>
+
+                                <Label
+                    Grid.Column="1"
+                    Text="Apr 20, 2025"
+                    FontSize="8"
+                    FontAttributes="Bold"
+                    TextColor="#EF4444"
+                    HorizontalTextAlignment="End"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+            </VerticalStackLayout>
+
+        </ScrollView>
+        <!-- ===================================================== -->
+        <!-- BOTTOM NAVIGATION BAR -->
+        <!-- ===================================================== -->
+
+        <Border Grid.Row="2"
+        VerticalOptions="End"
+        BackgroundColor="White"
+        HeightRequest="72"
+        Padding="8,5"
+        StrokeThickness="0"
+        ZIndex="5">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,-2"
+                Radius="8"
+                Opacity="0.10"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+          ColumnSpacing="2">
+
+                <!-- DASHBOARD -->
+                <VerticalStackLayout Grid.Column="0"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDashboardClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="home_icon.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Dashboard"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-7,0,9"/>
+                </VerticalStackLayout>
+
+
+                <!-- MONITOR ACTIVE -->
+                <VerticalStackLayout Grid.Column="1"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMonitorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="monitor_green.png"
+                   WidthRequest="40"
+                   HeightRequest="40"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Monitor"
+                   FontSize="10"
+                   FontAttributes="Bold"
+                   TextColor="#059669"
+                   HorizontalOptions="Center"
+                   Margin="0,-7,0,9"/>
+                </VerticalStackLayout>
+
+
+                <!-- PLANNER -->
+                <VerticalStackLayout Grid.Column="2"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPlannerClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="planner_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Planner"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-1,0,0"/>
+                </VerticalStackLayout>
+
+
+                <!-- ADVISOR -->
+                <VerticalStackLayout Grid.Column="3"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="0">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAdvisorClicked"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="advisor_icon.png"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   HorizontalOptions="Center"/>
+
+                    <Label Text="Advisor"
+                   FontSize="10"
+                   TextColor="#6B7280"
+                   HorizontalOptions="Center"
+                   Margin="0,-1,0,0"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+
+        <!-- ===================================================== -->
+        <!-- FLOATING SOLAR COPILOT -->
+        <!-- ===================================================== -->
+
+        <Border Grid.RowSpan="3"
+        WidthRequest="64"
+        HeightRequest="64"
+        HorizontalOptions="End"
+        VerticalOptions="End"
+        Margin="0,0,18,82"
+        BackgroundColor="White"
+        Stroke="#E5E7EB"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 32"
+        ZIndex="20">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                Offset="0,3"
+                Radius="8"
+                Opacity="0.18"/>
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCopilotClicked"/>
+            </Border.GestureRecognizers>
+
+            <Image Source="logo_notification.png"
+           WidthRequest="70"
+           HeightRequest="70"
+           TranslationY="-3"
+           TranslationX="-1"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"/>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

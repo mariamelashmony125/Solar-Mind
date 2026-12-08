@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Solar_Mind_AI.CopilotPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#031521"
+    Shell.NavBarIsVisible="False">
+
+    <Grid
+        x:Name="MainLayout"
+        RowDefinitions="Auto,*,Auto"
+        BackgroundColor="#031521">
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="45,54,*,48"
+            ColumnSpacing="6"
+            Padding="10,28,18,6"
+            HeightRequest="112">
+
+            <!-- BACK -->
+            <ImageButton
+                x:Name="BackButton"
+                Grid.Column="0"
+                Source="back_arrow.png"
+                WidthRequest="30"
+                HeightRequest="30"
+                Padding="5"
+                BackgroundColor="Transparent"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+                <ImageButton.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackButtonClicked" />
+                </ImageButton.GestureRecognizers>
+            </ImageButton>
+
+            <!-- ROBOT -->
+            <Border
+                Grid.Column="1"
+                WidthRequest="45"
+                HeightRequest="45"
+                BackgroundColor="#061D2A"
+                Stroke="#10D9D7"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 25"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Image
+                    Source="robot.png"
+                    Aspect="AspectFit"
+                    Margin="-6" />
+
+            </Border>
+
+            <!-- TITLE -->
+            <VerticalStackLayout
+                Grid.Column="2"
+                VerticalOptions="Center"
+                HorizontalOptions="Start"
+                Spacing="1"
+                Margin="2,0,0,0">
+
+                <Label
+                    Text="Solar Copilot"
+                    FontSize="18"
+                    TranslationX="-5"
+                    FontAttributes="Bold"
+                    TextColor="#F4F8FB"
+                    LineBreakMode="NoWrap"
+                    HorizontalTextAlignment="Start" />
+
+                <Label
+                    Text="Your AI Solar Assistant ✨"
+                    FontSize="13"
+                    TranslationX="-4"
+                    TextColor="#D2DCE4"
+                    LineBreakMode="NoWrap"
+                    HorizontalTextAlignment="Start" />
+
+            </VerticalStackLayout>
+
+            <!-- MORE -->
+            <Border
+                x:Name="MoreButton"
+                Grid.Column="3"
+                WidthRequest="40"
+                HeightRequest="40"
+                BackgroundColor="#112938"
+                Stroke="#234352"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 24"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMoreButtonClicked" />
+                </Border.GestureRecognizers>
+
+                <Label
+                    Text="•••"
+                    FontSize="16"
+                    CharacterSpacing="1"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    TextColor="White" />
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ===================================================== -->
+        <!-- SCROLLABLE CONTENT -->
+        <!-- ===================================================== -->
+
+        <ScrollView
+            x:Name="ChatScrollView"
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+                x:Name="ContentLayout"
+                Spacing="16"
+                Padding="18,6,18,18">
+
+                <!-- ================================================= -->
+                <!-- WELCOME CARD -->
+                <!-- ================================================= -->
+
+                <Border
+                    BackgroundColor="#0B202F"
+                    Stroke="#173D4D"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 24"
+                    Padding="20,15,6,15">
+
+                    <Grid
+                        ColumnDefinitions="1.45*,1*"
+                        ColumnSpacing="6">
+
+                        <VerticalStackLayout
+                            Grid.Column="0"
+                            Spacing="3"
+                            VerticalOptions="Center">
+
+                            <Label
+                                x:Name="GreetingLabel"
+                                Text="Hello, User! 👋"
+                                FontSize="21"
+                                FontAttributes="Bold"
+                                TextColor="#18E3E1"
+                                LineBreakMode="NoWrap" />
+
+                            <Label
+                                Text="I’m here to help you with your solar system."
+                                FontSize="15"
+                                TextColor="#E6EDF2"
+                                LineHeight="1.25" />
+
+                            <Label
+                                Text="Ask me anything or choose a suggestion"
+                                FontSize="15"
+                                TextColor="#E6EDF2"
+                                LineHeight="1.25" />
+
+                            <Label
+                                Text="below to get started."
+                                FontSize="15"
+                                TextColor="#E6EDF2"
+                                LineHeight="1.25" />
+
+                        </VerticalStackLayout>
+
+                        <Image
+                            Grid.Column="1"
+                            Source="solar_panel_copilot.png"
+                            Aspect="AspectFit"
+                            HorizontalOptions="Fill"
+                            TranslationX="-15"
+                            VerticalOptions="Center"
+                            Margin="-15,-5,-15,0" />
+
+                    </Grid>
+
+                </Border>
+
+
+                
+                
+                <!-- ================================================= -->
+                <!-- DYNAMIC CHAT MESSAGES -->
+                <!-- ================================================= -->
+
+                <VerticalStackLayout
+    x:Name="ChatMessagesContainer"
+    Spacing="12" />
+
+
+
+                <!-- ================================================= -->
+                <!-- SUGGESTED QUESTIONS -->
+                <!-- ================================================= -->
+
+                <Grid
+                    x:Name="SuggestedQuestionsContainer">
+
+                    <VerticalStackLayout
+                        Spacing="10">
+
+                        <Label
+                            Text="Suggested Questions"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#F2F7FA"
+                            Margin="0,0,0,2" />
+
+                        <!-- QUESTION 1 -->
+                        <Border
+                            x:Name="Suggestion1"
+                            BackgroundColor="#0C2232"
+                            Stroke="#173A4A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="12,8"
+                            MinimumHeightRequest="68">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnSuggestion1Clicked" />
+                            </Border.GestureRecognizers>
+
+                            <Grid
+                                ColumnDefinitions="54,*,26"
+                                ColumnSpacing="8">
+
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    BackgroundColor="#06313B"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    VerticalOptions="Center">
+
+                                    <Image
+                                        Source="solar_panel_landscape.png"
+                                        Margin="2"
+                                        Aspect="AspectFit" />
+
+                                </Border>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="Should I clean my panels?"
+                                    FontSize="15.5"
+                                    TextColor="#E7EEF2"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="WordWrap" />
+
+                                <Label
+                                    Grid.Column="2"
+                                    Text="›"
+                                    FontSize="32"
+                                    TextColor="#E7EEF2"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- QUESTION 2 -->
+                        <Border
+                            x:Name="Suggestion2"
+                            BackgroundColor="#0C2232"
+                            Stroke="#173A4A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="12,8"
+                            MinimumHeightRequest="68">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnSuggestion2Clicked" />
+                            </Border.GestureRecognizers>
+
+                            <Grid
+                                ColumnDefinitions="54,*,26"
+                                ColumnSpacing="8">
+
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    BackgroundColor="#06313B"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    VerticalOptions="Center">
+
+                                    <Image
+                                        Source="clock.png"
+                                        Margin="6"
+                                        Aspect="AspectFit" />
+
+                                </Border>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="What is the best time to use appliances today?"
+                                    FontSize="15.5"
+                                    TextColor="#E7EEF2"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="WordWrap" />
+
+                                <Label
+                                    Grid.Column="2"
+                                    Text="›"
+                                    FontSize="32"
+                                    TextColor="#E7EEF2"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- QUESTION 3 -->
+                        <Border
+                            x:Name="Suggestion3"
+                            BackgroundColor="#0C2232"
+                            Stroke="#173A4A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="12,8"
+                            MinimumHeightRequest="68">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnSuggestion3Clicked" />
+                            </Border.GestureRecognizers>
+
+                            <Grid
+                                ColumnDefinitions="54,*,26"
+                                ColumnSpacing="8">
+
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    BackgroundColor="#06313B"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    VerticalOptions="Center">
+
+                                    <Image
+                                        Source="battery.png"
+                                        Margin="8"
+                                        Aspect="AspectFit" />
+
+                                </Border>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="Is my battery healthy?"
+                                    FontSize="15.5"
+                                    TextColor="#E7EEF2"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="WordWrap" />
+
+                                <Label
+                                    Grid.Column="2"
+                                    Text="›"
+                                    FontSize="32"
+                                    TextColor="#E7EEF2"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- QUESTION 4 -->
+                        <Border
+                            x:Name="Suggestion4"
+                            BackgroundColor="#0C2232"
+                            Stroke="#173A4A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 22"
+                            Padding="12,8"
+                            MinimumHeightRequest="68">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Tapped="OnSuggestion4Clicked" />
+                            </Border.GestureRecognizers>
+
+                            <Grid
+                                ColumnDefinitions="54,*,26"
+                                ColumnSpacing="8">
+
+                                <Border
+                                    Grid.Column="0"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    BackgroundColor="#06313B"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    VerticalOptions="Center">
+
+                                    <Image
+                                        Source="card_wrench.png"
+                                        Margin="8"
+                                        Aspect="AspectFit" />
+
+                                </Border>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Text="When should I schedule maintenance?"
+                                    FontSize="15.5"
+                                    TextColor="#E7EEF2"
+                                    VerticalOptions="Center"
+                                    LineBreakMode="WordWrap" />
+
+                                <Label
+                                    Grid.Column="2"
+                                    Text="›"
+                                    FontSize="32"
+                                    TextColor="#E7EEF2"
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- ===================================================== -->
+        <!-- CHAT INPUT BAR -->
+        <!-- ===================================================== -->
+
+        <Grid
+    x:Name="ChatInputBar"
+    Grid.Row="2"
+    Padding="8,4,8,12"
+    BackgroundColor="#031521"
+    VerticalOptions="End">
+
+            <Grid
+    ColumnDefinitions="48,*,48"
+    ColumnSpacing="6"
+    VerticalOptions="End">
+
+                <!-- PLUS -->
+                <Border
+    Grid.Column="0"
+    WidthRequest="42"
+    HeightRequest="42"
+    BackgroundColor="#061F2B"
+    Stroke="#10E1DE"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 21"
+    VerticalOptions="Center"
+    HorizontalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnPlusButtonClicked" />
+                    </Border.GestureRecognizers>
+
+                    <Label
+        Text="+"
+        FontSize="30"
+        TextColor="#16E6E3"
+        HorizontalTextAlignment="Center"
+        VerticalTextAlignment="Center"
+        TranslationY="-1" />
+
+                </Border>
+
+                <Border
+    Grid.Column="1"
+    BackgroundColor="#0B1D2A"
+    Stroke="#183B4A"
+    StrokeThickness="1"
+    StrokeShape="RoundRectangle 25"
+    Padding="12,4"
+    VerticalOptions="End"
+    HorizontalOptions="Fill">
+
+                    <Grid
+        ColumnDefinitions="*,34"
+        ColumnSpacing="0"
+        VerticalOptions="Center">
+
+                        <!-- MULTI-LINE MESSAGE INPUT -->
+                        <Editor
+    x:Name="MessageEntry"
+    Grid.Column="0"
+    Placeholder="Ask Solar Copilot..."
+    PlaceholderColor="#78909C"
+    TextColor="#EDF3F7"
+    FontSize="14"
+    BackgroundColor="Transparent"
+    MinimumHeightRequest="42"
+    MaximumHeightRequest="120"
+    AutoSize="TextChanges"
+    VerticalOptions="Center"
+    HorizontalOptions="Fill"
+    TextChanged="MessageEntry_TextChanged" />
+
+                        <!-- MICROPHONE -->
+                        <ImageButton
+            Grid.Column="1"
+            Source="microphone.png"
+            WidthRequest="26"
+            HeightRequest="26"
+            Padding="0"
+            BackgroundColor="Transparent"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Clicked="OnMicrophoneClicked" />
+
+                    </Grid>
+
+                </Border>
+
+
+                <Border
+    Grid.Column="2"
+    WidthRequest="42"
+    HeightRequest="42"
+    BackgroundColor="#18B9B7"
+    StrokeThickness="0"
+    StrokeShape="RoundRectangle 21"
+    VerticalOptions="Center"
+    HorizontalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSendButtonClicked" />
+                    </Border.GestureRecognizers>
+
+                    <Image
+        Source="telegram.png"
+        WidthRequest="22"
+        HeightRequest="22"
+        HorizontalOptions="Center"
+        VerticalOptions="Center" />
+
+                </Border>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

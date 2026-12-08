@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Solar_Mind_AI"
+    x:Class="Solar_Mind_AI.AppShell"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False">
+
+    <!-- الصفحة الرئيسية بعد تسجيل الدخول -->
+    <ShellContent
+        Title="Dashboard"
+        Route="dashboard"
+        ContentTemplate="{DataTemplate views:DashboardPage}" />
+
+    <!-- باقي الصفحات الرئيسية -->
+    <ShellContent
+        Title="Monitor"
+        Route="monitor"
+        ContentTemplate="{DataTemplate views:MonitoringPage}" />
+
+    <ShellContent
+        Title="Planner"
+        Route="planner"
+        ContentTemplate="{DataTemplate views:PlannerPage}" />
+
+    <ShellContent
+        Title="Advisor"
+        Route="advisor"
+        ContentTemplate="{DataTemplate views:AdvisorPage}" />
+
+</Shell>
